@@ -1,0 +1,16 @@
+---
+layout: default
+---
+<div class="page-content">
+    <h2>{{ site.notes_title }}</h2>
+    {% for post in site.posts %}
+    <div class="note-entry">
+        <div class="note-date"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%B %-d, %Y' }}</time></div>
+        <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+        {% if post.subtitle %}<p class="note-subtitle">{{ post.subtitle }}</p>{% endif %}
+        <p>{{ post.excerpt | strip_html | truncatewords: 50 }}</p>
+    </div>
+    {% else %}
+    <p>First post coming soon.</p>
+    {% endfor %}
+</div>

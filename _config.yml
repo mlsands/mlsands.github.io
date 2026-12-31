@@ -3,6 +3,9 @@ description: Academic website of Melissa Sands
 url: ""
 baseurl: ""
 
+# Blog section: change the name here and it updates in the nav, page and posts
+notes_title: Residuals
+
 # Build settings
 markdown: kramdown
 permalink: pretty
@@ -10,3 +13,13 @@ permalink: pretty
 # Exclude from build
 exclude:
   - README.md
+
+# Every file in _posts/ gets this layout and a /notes/... address
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      nav: notes
+      permalink: /notes/:title/

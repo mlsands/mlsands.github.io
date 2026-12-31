@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<article class="post">
+    <div class="note-date"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%B %-d, %Y' }}</time></div>
+    <h1 class="post-title">{{ page.title }}</h1>
+    {% if page.subtitle %}<p class="post-subtitle">{{ page.subtitle }}</p>{% endif %}
+    <div class="post-body">
+        {{ content }}
+    </div>
+    <div class="post-back"><a href="{{ '/notes/' | relative_url }}">&larr; {{ site.notes_title }}</a></div>
+</article>
